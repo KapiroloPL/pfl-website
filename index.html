@@ -4,328 +4,298 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PFL | Polish Formula League</title>
+<title>Polish Formula League</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
-header{background:#080808;border-bottom:1px solid #333;padding:18px 5%;position:sticky;top:0;z-index:5}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span,.red{color:#e32636}
-nav{display:flex;gap:17px;flex-wrap:wrap;margin-top:18px}
-nav button{background:none;border:0;color:#ccc;font-weight:bold;cursor:pointer;font-size:12px}
-nav button:hover{color:#e32636}
-main{max-width:1150px;margin:auto;padding:30px 5%}
-.page{display:none}.page.active{display:block}
-.series{display:flex;gap:12px;margin:20px 0}
-.series button{flex:1;padding:20px;background:#1b1b1b;color:white;border:1px solid #444;font-size:25px;font-weight:900;cursor:pointer}
-.series button.active{background:#e32636;border-color:#e32636}
-.hero{padding:75px 30px;background:linear-gradient(90deg,#090909ee,#1117),url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1400&q=80') center/cover}
-.hero h1{font-size:clamp(38px,8vw,75px);margin:15px 0}
-.tag{color:#e32636;font-size:12px;font-weight:bold;letter-spacing:3px}
-.heading{font-size:27px;border-left:5px solid #e32636;padding-left:13px;margin:25px 0}
-.muted{color:#999}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.card{background:#1b1b1b;border:1px solid #333;padding:20px}
-.card h3{margin:10px 0}
-.big{font-size:30px;font-weight:900;color:#e32636}
-table{width:100%;border-collapse:collapse;text-align:left}
-th{background:#252525;color:#aaa;font-size:11px;padding:14px 10px}
-td{padding:14px 10px;border-bottom:1px solid #292929}
-tr:hover td{background:#1b1b1b}
-input,select{width:100%;padding:12px;background:#222;color:white;border:1px solid #444;margin:7px 0 15px}
-label{font-size:12px;color:#aaa}
-.btn{padding:13px 20px;background:#e32636;color:white;border:0;font-weight:bold;cursor:pointer}
-.btn:hover{background:#b91c2a}
-.form{max-width:500px;background:#1b1b1b;padding:20px;border:1px solid #333;margin-bottom:25px}
-.notice{background:#242424;border-left:4px solid #e32636;padding:15px;color:#bbb;margin:15px 0}
-footer{padding:30px 5%;background:#080808;color:#888;font-size:12px;text-align:center;margin-top:50px}
-@media(max-width:600px){nav{gap:12px}.hero{padding:45px 20px}main{padding:20px 4%}table{font-size:12px}td,th{padding:10px 5px}}
+:root {
+  --red: #E10600;
+  --blue: #069FFE;
+  --black: #000000;
+  --dark: #15151D;
+  --white: #ffffff;
+  --accent: var(--red);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+header {
+  background: #080808;
+  border-bottom: 3px solid var(--accent);
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo { font-size: 21px; font-weight: 900; }
+.logo span { color: var(--accent); }
+nav { display: flex; gap: 22px; }
+nav a {
+  color: white; text-decoration: none;
+  font-size: 13px; font-weight: bold;
+}
+nav a:hover { color: var(--accent); }
+.hero {
+  padding: 90px 8%;
+  min-height: 390px;
+  background: linear-gradient(90deg,#000 5%,#15151D 75%);
+  border-bottom: 1px solid #333;
+}
+.hero small { color: var(--accent); font-weight: bold; letter-spacing: 4px; }
+.hero h1 { font-size: clamp(38px,7vw,75px); margin: 18px 0; font-weight: 900; }
+.hero p { color: #aaa; max-width: 550px; line-height: 1.7; }
+.series {
+  display: flex; gap: 15px; margin-top: 30px;
+}
+.series button {
+  background: var(--accent); color: white;
+  padding: 15px 35px; border: 0;
+  font-size: 18px; font-weight: 900;
+  cursor: pointer; border-radius: 4px;
+}
+.series button:hover { filter: brightness(1.2); }
+main { max-width: 1150px; margin: auto; padding: 55px 20px; }
+.section { margin-bottom: 60px; }
+.section h2 {
+  font-size: 27px; margin-bottom: 24px;
+  border-left: 5px solid var(--accent);
+  padding-left: 14px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 15px;
+}
+.card {
+  background: #20202A;
+  padding: 22px;
+  border: 1px solid #33333e;
+  border-radius: 6px;
+}
+.card h3 { margin-bottom: 10px; }
+.card p { color: #aaa; font-size: 13px; line-height: 1.6; }
+.card strong { color: var(--accent); }
+table { width: 100%; border-collapse: collapse; }
+th {
+  background: #080808; color: #aaa;
+  text-align: left; padding: 15px;
+  font-size: 12px;
+}
+td { padding: 16px 15px; border-bottom: 1px solid #333; }
+tr:hover td { background: #22222c; }
+.position { color: var(--accent); font-weight: bold; }
+.profile {
+  display: flex; align-items: center;
+  gap: 15px;
+}
+.avatar {
+  width: 48px; height: 48px;
+  background: #333; border-radius: 5px;
+  display: grid; place-items: center;
+  font-weight: bold; color: var(--accent);
+}
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+.tabs button {
+  background: #252530; color: white;
+  border: 1px solid #444; padding: 12px 20px;
+  cursor: pointer;
+}
+.tabs button.active { background: var(--accent); border-color: var(--accent); }
+footer {
+  background: #080808; text-align: center;
+  padding: 35px 15px; color: #777;
+  font-size: 12px; line-height: 2;
+}
+@media(max-width:650px) {
+  header { flex-direction: column; gap: 15px; }
+  nav { flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .hero { padding: 65px 6%; }
+  td,th { padding: 11px 7px; font-size: 12px; }
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="top">
-<div class="logo">[<span>PFL</span>] POLISH FORMULA LEAGUE</div>
-<div class="tag">OFFICIAL RACING PORTAL</div>
-</div>
-<nav>
-<button onclick="showPage('home')">HOME</button>
-<button onclick="showPage('standings')">STANDINGS</button>
-<button onclick="showPage('results')">RESULTS</button>
-<button onclick="showPage('drivers')">DRIVERS</button>
-<button onclick="showPage('teams')">TEAMS</button>
-<button onclick="showPage('calendar')">CALENDAR</button>
-<button onclick="showPage('admin')">ADMIN</button>
-</nav>
+  <div class="logo">POLISH <span>FORMULA</span> LEAGUE</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#calendar">KALENDARZ</a>
+    <a href="#standings">KLASYFIKACJA</a>
+    <a href="#drivers">KIEROWCY</a>
+  </nav>
 </header>
 
+<section class="hero" id="home">
+  <small>WELCOME TO THE GRID</small>
+  <h1>POLISH FORMULA<br>LEAGUE.</h1>
+  <p>Witaj w oficjalnym centrum Polish Formula League.
+  Rywalizacja, prędkość i walka o mistrzostwo
+  w świecie wyścigów Roblox.</p>
+  <div class="series">
+    <button onclick="setSeries('F1')">FORMULA 1</button>
+    <button onclick="setSeries('F2')">FORMULA 2</button>
+  </div>
+</section>
+
 <main>
+<section class="section">
+  <h2 id="seriesTitle">FORMULA 1</h2>
+  <div class="cards">
+    <div class="card">
+      <p>AKTUALNA SERIA</p>
+      <h3 id="seriesName">Formula 1</h3>
+      <strong>POLISH FORMULA LEAGUE</strong>
+    </div>
+    <div class="card">
+      <p>NAJBLIŻSZY WYŚCIG</p>
+      <h3 id="nextRace">Do uzupełnienia</h3>
+      <strong id="nextDate">Data do ustalenia</strong>
+    </div>
+    <div class="card">
+      <p>STATUS SEZONU</p>
+      <h3>SEZON 1</h3>
+      <strong>CHAMPIONSHIP</strong>
+    </div>
+  </div>
+</section>
 
-<div id="home" class="page active">
-<div class="hero">
-<div class="tag">ROBLOX MOTORSPORT · POLAND</div>
-<h1>THE RACE<br>IS ON<span class="red">.</span></h1>
-<p class="muted">Two championships. One racing community.</p>
-</div>
-<h2 class="heading">CHOOSE YOUR CHAMPIONSHIP</h2>
-<div class="series">
-<button onclick="setSeries('f1');showPage('standings')">F1</button>
-<button onclick="setSeries('f2');showPage('standings')">F2</button>
-</div>
-<div class="cards">
-<div class="card"><div class="tag">F1 DRIVERS</div><div class="big" id="homeF1">0</div></div>
-<div class="card"><div class="tag">F2 DRIVERS</div><div class="big" id="homeF2">0</div></div>
-</div>
-</div>
+<section class="section" id="calendar">
+  <h2>KALENDARZ WYŚCIGÓW</h2>
+  <div id="calendarContent"></div>
+</section>
 
-<div id="standings" class="page">
-<h2 class="heading">CHAMPIONSHIP STANDINGS</h2>
-<div class="series">
-<button id="tabF1" onclick="setSeries('f1')">F1</button>
-<button id="tabF2" onclick="setSeries('f2')">F2</button>
-</div>
-<h3 id="standTitle">F1 DRIVER STANDINGS</h3>
-<table>
-<thead><tr><th>POS</th><th>DRIVER</th><th>TEAM</th><th>PTS</th></tr></thead>
-<tbody id="driverStandings"></tbody>
-</table>
-<h3 class="heading">CONSTRUCTOR STANDINGS</h3>
-<table>
-<thead><tr><th>POS</th><th>TEAM</th><th>PTS</th></tr></thead>
-<tbody id="teamStandings"></tbody>
-</table>
-</div>
+<section class="section" id="standings">
+  <h2>KLASYFIKACJA</h2>
+  <div class="tabs">
+    <button class="active" id="driverTab" onclick="showStandings('drivers')">Kierowcy</button>
+    <button id="teamTab" onclick="showStandings('teams')">Zespoły</button>
+  </div>
+  <div id="standingsContent"></div>
+</section>
 
-<div id="results" class="page">
-<h2 class="heading">RACE RESULTS</h2>
-<div class="series">
-<button onclick="setSeries('f1')">F1</button>
-<button onclick="setSeries('f2')">F2</button>
-</div>
-<div id="resultsList" class="cards"></div>
-</div>
-
-<div id="drivers" class="page">
-<h2 class="heading">DRIVER PROFILES</h2>
-<div class="series">
-<button onclick="setSeries('f1')">F1</button>
-<button onclick="setSeries('f2')">F2</button>
-</div>
-<div id="driverList" class="cards"></div>
-</div>
-
-<div id="teams" class="page">
-<h2 class="heading">TEAMS</h2>
-<div class="series">
-<button onclick="setSeries('f1')">F1</button>
-<button onclick="setSeries('f2')">F2</button>
-</div>
-<div id="teamList" class="cards"></div>
-</div>
-
-<div id="calendar" class="page">
-<h2 class="heading">RACE CALENDAR</h2>
-<div class="series">
-<button onclick="setSeries('f1')">F1</button>
-<button onclick="setSeries('f2')">F2</button>
-</div>
-<table>
-<thead><tr><th>ROUND</th><th>GRAND PRIX</th><th>DATE</th></tr></thead>
-<tbody id="calendarList"></tbody>
-</table>
-</div>
-
-<div id="admin" class="page">
-<h2 class="heading">ADMINISTRATION</h2>
-<div class="notice">
-Panel demonstracyjny. Dane zapisują się w lokalnej przeglądarce. Nie jest to jeszcze zabezpieczony panel internetowy.
-</div>
-<div class="series">
-<button onclick="setSeries('f1')">F1</button>
-<button onclick="setSeries('f2')">F2</button>
-</div>
-<h3 id="adminTitle">F1 MANAGEMENT</h3>
-
-<div class="form">
-<h3>ADD DRIVER</h3>
-<label>Roblox username</label>
-<input id="driverName" placeholder="Nick kierowcy">
-<label>Team</label>
-<input id="driverTeam" placeholder="Nazwa zespołu">
-<button class="btn" onclick="addDriver()">ADD DRIVER +</button>
-</div>
-
-<div class="form">
-<h3>ADD RACE RESULT</h3>
-<label>Grand Prix</label>
-<input id="raceName" placeholder="Np. Polish Grand Prix">
-<label>Winner</label>
-<select id="raceWinner"></select>
-<label>Points for winner</label>
-<input id="racePoints" type="number" value="25" min="0">
-<button class="btn" onclick="addResult()">PUBLISH RESULT +</button>
-</div>
-
-<div class="form">
-<h3>ADD CALENDAR EVENT</h3>
-<label>Grand Prix name</label>
-<input id="eventName" placeholder="Np. Monaco Grand Prix">
-<label>Date</label>
-<input id="eventDate" type="date">
-<button class="btn" onclick="addEvent()">ADD EVENT +</button>
-</div>
-
-<div class="form">
-<h3>RESET DATA</h3>
-<p class="muted">Usuwa dane zapisane w tej przeglądarce.</p>
-<button class="btn" onclick="resetData()">RESET ALL DATA</button>
-</div>
-</div>
-
+<section class="section" id="drivers">
+  <h2>PROFILE KIEROWCÓW</h2>
+  <div class="cards" id="driverProfiles"></div>
+</section>
 </main>
 
 <footer>
-<b>[PFL] POLISH FORMULA LEAGUE</b><br><br>
-ROBLOX MOTORSPORT · OFFICIAL COMMUNITY RACING SERIES
+  <strong>POLISH FORMULA LEAGUE</strong><br>
+  Wirtualna liga wyścigowa w Roblox.<br>
+  © 2026 Polish Formula League. All rights reserved.
 </footer>
 
 <script>
-const emptyDB=()=>({
- f1:{drivers:[],results:[],calendar:[]},
- f2:{drivers:[],results:[],calendar:[]}
-});
-
-let db;
-try{
- db=JSON.parse(localStorage.getItem('pflChampionships'))||emptyDB();
-}catch(e){db=emptyDB()}
-
-if(!db.f1||!db.f2)db=emptyDB();
-
-let current='f1';
-
-function save(){
- localStorage.setItem('pflChampionships',JSON.stringify(db));
-}
-
-function safe(s){
- return String(s).replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- render();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function setSeries(s){
- current=s;
- render();
-}
-
-function standings(){
- return [...db[current].drivers].sort((a,b)=>b.points-a.points);
-}
-
-function render(){
- const league=db[current];
- const sorted=standings();
-
- document.getElementById('tabF1').classList.toggle('active',current==='f1');
- document.getElementById('tabF2').classList.toggle('active',current==='f2');
- document.getElementById('standTitle').textContent=current.toUpperCase()+' DRIVER STANDINGS';
- document.getElementById('adminTitle').textContent=current.toUpperCase()+' MANAGEMENT';
-
- document.getElementById('homeF1').textContent=db.f1.drivers.length;
- document.getElementById('homeF2').textContent=db.f2.drivers.length;
-
- document.getElementById('driverStandings').innerHTML=
- sorted.map((d,i)=>`<tr><td>${i+1}</td><td><b>${safe(d.name)}</b></td><td>${safe(d.team)}</td><td><b>${d.points}</b></td></tr>`).join('')
- ||'<tr><td colspan="4">No drivers registered.</td></tr>';
-
- const teams={};
- league.drivers.forEach(d=>teams[d.team]=(teams[d.team]||0)+d.points);
- document.getElementById('teamStandings').innerHTML=
- Object.entries(teams).sort((a,b)=>b[1]-a[1]).map(([t,p],i)=>
- `<tr><td>${i+1}</td><td>${safe(t)}</td><td>${p}</td></tr>`).join('')
- ||'<tr><td colspan="3">No teams registered.</td></tr>';
-
- document.getElementById('driverList').innerHTML=
- sorted.map(d=>`<div class="card"><div class="tag">${current.toUpperCase()} DRIVER</div><h3>${safe(d.name)}</h3><p class="muted">${safe(d.team)}</p><div class="big">${d.points}</div><small>CHAMPIONSHIP POINTS</small></div>`).join('')
- ||'<div class="card">No drivers yet.</div>';
-
- const teamNames=[...new Set(league.drivers.map(d=>d.team))];
- document.getElementById('teamList').innerHTML=
- teamNames.map(t=>`<div class="card"><div class="tag">${current.toUpperCase()} CONSTRUCTOR</div><h3>${safe(t)}</h3><p class="muted">${league.drivers.filter(d=>d.team===t).map(d=>safe(d.name)).join(' · ')}</p></div>`).join('')
- ||'<div class="card">No teams yet.</div>';
-
- document.getElementById('resultsList').innerHTML=
- league.results.map(r=>`<div class="card"><div class="tag">${current.toUpperCase()} · RACE RESULT</div><h3>${safe(r.name)}</h3><p>Winner: <b>${safe(r.winner)}</b></p><div class="big">${r.points} PTS</div></div>`).join('')
- ||'<div class="card">No race results published yet.</div>';
-
- document.getElementById('calendarList').innerHTML=
- league.calendar.map((e,i)=>`<tr><td>${String(i+1).padStart(2,'0')}</td><td>${safe(e.name)}</td><td>${safe(e.date)}</td></tr>`).join('')
- ||'<tr><td colspan="3">No races scheduled yet.</td></tr>';
-
- document.getElementById('raceWinner').innerHTML=
- league.drivers.map(d=>`<option value="${safe(d.name)}">${safe(d.name)}</option>`).join('')
- ||'<option value="">Add a driver first</option>';
-}
-
-function addDriver(){
- const name=document.getElementById('driverName').value.trim();
- const team=document.getElementById('driverTeam').value.trim();
- if(!name||!team){alert('Fill in driver and team.');return}
- if(db[current].drivers.some(d=>d.name.toLowerCase()===name.toLowerCase())){
- alert('Driver already exists in this series.');return;
+const data = {
+ F1: {
+  color: '#E10600',
+  calendar: [
+   ['01','Grand Prix 1','TBA'],
+   ['02','Grand Prix 2','TBA'],
+   ['03','Grand Prix 3','TBA'],
+   ['04','Grand Prix 4','TBA'],
+   ['05','Grand Prix 5','TBA']
+  ],
+  drivers: [
+   ['01','Kierowca 1','Team Alpha',125],
+   ['02','Kierowca 2','Team Beta',98],
+   ['03','Kierowca 3','Team Gamma',76],
+   ['04','Kierowca 4','Team Delta',55],
+   ['05','Kierowca 5','Team Alpha',32]
+  ],
+  teams: [
+   ['01','Team Alpha',157],
+   ['02','Team Beta',120],
+   ['03','Team Gamma',95],
+   ['04','Team Delta',55]
+  ]
+ },
+ F2: {
+  color: '#069FFE',
+  calendar: [
+   ['01','F2 Grand Prix 1','TBA'],
+   ['02','F2 Grand Prix 2','TBA'],
+   ['03','F2 Grand Prix 3','TBA'],
+   ['04','F2 Grand Prix 4','TBA'],
+   ['05','F2 Grand Prix 5','TBA']
+  ],
+  drivers: [
+   ['01','Kierowca F2 1','F2 Alpha',110],
+   ['02','Kierowca F2 2','F2 Beta',90],
+   ['03','Kierowca F2 3','F2 Gamma',65],
+   ['04','Kierowca F2 4','F2 Delta',40]
+  ],
+  teams: [
+   ['01','F2 Alpha',135],
+   ['02','F2 Beta',110],
+   ['03','F2 Gamma',65],
+   ['04','F2 Delta',40]
+  ]
  }
- db[current].drivers.push({name,team,points:0});
- save();
- document.getElementById('driverName').value='';
- document.getElementById('driverTeam').value='';
+};
+
+let current = 'F1';
+let currentTable = 'drivers';
+
+function setSeries(series) {
+ current = series;
+ document.documentElement.style.setProperty(
+  '--accent', data[series].color
+ );
+ document.getElementById('seriesTitle').textContent =
+  series === 'F1' ? 'FORMULA 1' : 'FORMULA 2';
+ document.getElementById('seriesName').textContent =
+  series === 'F1' ? 'Formula 1' : 'Formula 2';
  render();
- alert('Driver added to '+current.toUpperCase());
 }
 
-function addResult(){
- const name=document.getElementById('raceName').value.trim();
- const winner=document.getElementById('raceWinner').value;
- const points=Number(document.getElementById('racePoints').value);
- if(!name||!winner||!Number.isFinite(points)||points<0){
- alert('Check the race information.');return;
- }
- const driver=db[current].drivers.find(d=>d.name===winner);
- if(!driver){alert('Driver not found.');return}
- driver.points+=points;
- db[current].results.push({name,winner,points});
- save();
- document.getElementById('raceName').value='';
- render();
- alert('Result published and points added!');
+function render() {
+ const d = data[current];
+
+ document.getElementById('calendarContent').innerHTML =
+ `<table><tr><th>RUNDA</th><th>WYŚCIG</th><th>DATA</th></tr>` +
+ d.calendar.map(r =>
+ `<tr><td class="position">${r[0]}</td>
+ <td>${r[1]}</td><td>${r[2]}</td></tr>`
+ ).join('') + '</table>';
+
+ showStandings(currentTable);
+
+ document.getElementById('driverProfiles').innerHTML =
+ d.drivers.map(r => `
+ <div class="card">
+  <div class="profile">
+   <div class="avatar">${r[0]}</div>
+   <div><h3>${r[1]}</h3><p>${r[2]}</p></div>
+  </div>
+  <p style="margin-top:15px">PUNKTY: <strong>${r[3]}</strong></p>
+  <p>Seria: ${current}</p>
+ </div>
+ `).join('');
 }
 
-function addEvent(){
- const name=document.getElementById('eventName').value.trim();
- const date=document.getElementById('eventDate').value;
- if(!name||!date){alert('Enter race name and date.');return}
- db[current].calendar.push({name,date});
- save();
- document.getElementById('eventName').value='';
- document.getElementById('eventDate').value='';
- render();
- alert('Race added to calendar!');
-}
+function showStandings(type) {
+ currentTable = type;
+ const isDrivers = type === 'drivers';
+ document.getElementById('driverTab').classList.toggle('active',isDrivers);
+ document.getElementById('teamTab').classList.toggle('active',!isDrivers);
+ const rows = isDrivers ? data[current].drivers : data[current].teams;
 
-function resetData(){
- if(!confirm('Are you sure you want to delete all championship data?'))return;
- db=emptyDB();
- save();
- render();
+ document.getElementById('standingsContent').innerHTML =
+ `<table><tr><th>POZ.</th><th>${isDrivers?'KIEROWCA':'ZESPÓŁ'}</th>${isDrivers?'<th>ZESPÓŁ</th>':''}<th>PUNKTY</th></tr>` +
+ rows.map(r => `
+ <tr>
+  <td class="position">${r[0]}</td>
+  <td>${r[1]}</td>
+  ${isDrivers?`<td>${r[2]}</td>`:''}
+  <td><strong>${r[isDrivers?3:2]}</strong></td>
+ </tr>
+ `).join('') + '</table>';
 }
 
 render();
