@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PFL | Polish Formula League</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#f5f5f5;
+font-family:Arial,Helvetica,sans-serif}
+header{height:75px;background:#080808;border-bottom:1px solid #333;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 7%;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#e32636}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:12px;
+font-weight:bold;cursor:pointer}
+nav a:hover{color:#e32636}
+.hero{min-height:390px;padding:90px 8%;
+background:linear-gradient(90deg,#080808 5%,#111b 55%,#1115),
+url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1600&q=85') center/cover}
+.tag{color:#e32636;font-size:12px;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(42px,8vw,85px);line-height:.95;
+margin:20px 0;font-weight:900}
+.hero p{color:#bbb;max-width:480px;line-height:1.6}
+.btn{display:inline-block;background:#e32636;color:white;
+padding:14px 23px;border:0;font-weight:bold;cursor:pointer;
+text-decoration:none;margin-top:12px}
+.btn:hover{background:#b91c2a}
+section{padding:55px 8%;display:none}
+section.active{display:block}
+.heading{font-size:30px;font-weight:900;margin:0 0 25px;
+border-left:5px solid #e32636;padding-left:15px}
+.muted{color:#999}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{background:#252525;color:#aaa;font-size:11px;
+letter-spacing:1px;padding:15px 12px}
+td{padding:16px 12px;border-bottom:1px solid #292929}
+tr:hover td{background:#1b1b1b}
+.number{color:#e32636;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:#1b1b1b;border:1px solid #303030;padding:20px}
+.card h3{margin-top:5px}
+.card .big{font-size:32px;font-weight:900;color:#e32636}
+input,select{background:#222;color:white;border:1px solid #444;
+padding:12px;width:100%;margin:7px 0 14px}
+label{font-size:12px;color:#aaa}
+.admin{max-width:500px}
+.notice{padding:15px;background:#242424;border-left:4px solid #e32636;
+margin:15px 0;color:#bbb}
+footer{padding:35px 8%;background:#080808;border-top:1px solid #333;
+color:#777;font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:650px){
+header{height:auto;min-height:70px;padding:15px 5%;align-items:flex-start;gap:15px;flex-direction:column}
+nav{gap:12px}
+.hero{padding:65px 6%}
+section{padding:40px 5%}
+table{font-size:12px}
+td,th{padding:12px 7px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">[<span>PFL</span>]</div>
+<nav>
+<a onclick="show('home')">HOME</a>
+<a onclick="show('standings')">STANDINGS</a>
+<a onclick="show('drivers')">DRIVERS</a>
+<a onclick="show('teams')">TEAMS</a>
+<a onclick="show('calendar')">CALENDAR</a>
+<a onclick="show('results')">RESULTS</a>
+<a onclick="show('admin')">ADMIN</a>
+</nav>
+</header>
+
+<div id="home" class="page active">
+<div class="hero">
+<div class="tag">POLISH FORMULA LEAGUE · ROBLOX RACING</div>
+<h1>THE RACE<br>IS ON<span style="color:#e32636">.</span></h1>
+<p>Witamy w Polish Formula League. Rywalizacja, prędkość
+i walka o mistrzostwo. Tutaj zaczyna się historia.</p>
+<button class="btn" onclick="show('standings')">CHAMPIONSHIP →</button>
+</div>
+<section class="active" style="display:block">
+<div class="heading">PFL CHAMPIONSHIP</div>
+<div class="cards">
+<div class="card"><div class="tag">SEASON</div><div class="big">01</div><p class="muted">Aktualny sezon</p></div>
+<div class="card"><div class="tag">DRIVERS</div><div class="big" id="driverCount">0</div><p class="muted">Zarejestrowani kierowcy</p></div>
+<div class="card"><div class="tag">TEAMS</div><div class="big" id="teamCount">0</div><p class="muted">Zespoły</p></div>
+</div>
+<div class="notice">Oficjalny portal Polish Formula League. Informacje o wyścigach i klasyfikacjach znajdziesz w zakładkach powyżej.</div>
+</section>
+</div>
+
+<section id="standings" class="page">
+<div class="heading">DRIVER STANDINGS</div>
+<p class="muted">Klasyfikacja kierowców sezonu</p>
+<table>
+<thead><tr><th>POS</th><th>DRIVER</th><th>TEAM</th><th>PTS</th></tr></thead>
+<tbody id="standingsBody"></tbody>
+</table>
+</section>
+
+<section id="drivers" class="page">
+<div class="heading">OUR DRIVERS</div>
+<div class="cards" id="driverCards"></div>
+</section>
+
+<section id="teams" class="page">
+<div class="heading">CONSTRUCTOR TEAMS</div>
+<div class="cards" id="teamCards"></div>
+</section>
+
+<section id="calendar" class="page">
+<div class="heading">RACE CALENDAR</div>
+<table>
+<thead><tr><th>ROUND</th><th>GRAND PRIX</th><th>DATE</th><th>STATUS</th></tr></thead>
+<tbody id="calendarBody">
+<tr><td>01</td><td>Grand Prix 1</td><td>Do ustalenia</td><td>PLANNED</td></tr>
+<tr><td>02</td><td>Grand Prix 2</td><td>Do ustalenia</td><td>PLANNED</td></tr>
+<tr><td>03</td><td>Grand Prix 3</td><td>Do ustalenia</td><td>PLANNED</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="results" class="page">
+<div class="heading">RACE RESULTS</div>
+<p class="muted">Wyniki zakończonych wyścigów</p>
+<div id="resultList" class="cards">
+<div class="card">Brak opublikowanych wyników.</div>
+</div>
+</section>
+
+<section id="admin" class="page">
+<div class="heading">ADMIN PANEL</div>
+<div class="notice">Panel demonstracyjny. Zmiany zapisują się w pamięci lokalnej tej przeglądarki. Nie jest to jeszcze zabezpieczony panel online.</div>
+<div class="admin">
+<h3>ADD DRIVER</h3>
+<label>Nick Roblox</label>
+<input id="newName" placeholder="Nick kierowcy">
+<label>Zespół</label>
+<input id="newTeam" placeholder="Nazwa zespołu">
+<label>Punkty</label>
+<input id="newPoints" type="number" min="0" value="0">
+<button class="btn" onclick="addDriver()">ADD DRIVER +</button>
+</div>
+</section>
+
+<footer>
+<div><b style="color:white">[PFL] POLISH FORMULA LEAGUE</b><br>ROBLOX MOTORSPORT</div>
+<div>UNOFFICIAL COMMUNITY RACING SERIES · 2027</div>
+</footer>
+
+<script>
+const defaultDrivers = [];
+let drivers = JSON.parse(localStorage.getItem('pflDrivers') || 'null') || defaultDrivers;
+let results = JSON.parse(localStorage.getItem('pflResults') || '[]');
+
+function save(){
+ localStorage.setItem('pflDrivers',JSON.stringify(drivers));
+ localStorage.setItem('pflResults',JSON.stringify(results));
+}
+
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ render();
+}
+
+function addDriver(){
+ const name=document.getElementById('newName').value.trim();
+ const team=document.getElementById('newTeam').value.trim();
+ const points=Number(document.getElementById('newPoints').value);
+ if(!name||!team||!Number.isFinite(points)||points<0){
+ alert('Wpisz poprawne dane kierowcy.');
+ return;
+ }
+ if(drivers.some(d=>d.name.toLowerCase()===name.toLowerCase())){
+ alert('Ten kierowca już istnieje.');
+ return;
+ }
+ drivers.push({name,team,points});
+ save();
+ document.getElementById('newName').value='';
+ document.getElementById('newTeam').value='';
+ document.getElementById('newPoints').value=0;
+ render();
+ alert('Kierowca został dodany!');
+}
+
+function render(){
+ drivers.sort((a,b)=>b.points-a.points);
+ document.getElementById('driverCount').textContent=drivers.length;
+ document.getElementById('teamCount').textContent=new Set(drivers.map(d=>d.team)).size;
+
+ document.getElementById('standingsBody').innerHTML=drivers.map((d,i)=>`
+ <tr><td class="number">${String(i+1).padStart(2,'0')}</td>
+ <td><b>${safe(d.name)}</b></td><td>${safe(d.team)}</td>
+ <td><b>${d.points}</b></td></tr>`).join('') || '<tr><td colspan="4">Brak kierowców.</td></tr>';
+
+ document.getElementById('driverCards').innerHTML=drivers.map(d=>`
+ <div class="card"><div class="tag">PFL DRIVER</div>
+ <h3>${safe(d.name)}</h3><p class="muted">${safe(d.team)}</p>
+ <div class="big">${d.points}</div><small>CHAMPIONSHIP POINTS</small></div>`).join('') || '<p>Profile kierowców pojawią się tutaj.</p>';
+
+ const teams=[...new Set(drivers.map(d=>d.team))];
+ document.getElementById('teamCards').innerHTML=teams.map(t=>`
+ <div class="card"><div class="tag">CONSTRUCTOR</div>
+ <h3>${safe(t)}</h3><p class="muted">${drivers.filter(d=>d.team===t).length} kierowców</p></div>`).join('') || '<p>Zespoły pojawią się tutaj.</p>';
+
+ document.getElementById('resultList').innerHTML=results.map(r=>`
+ <div class="card"><div class="tag">RACE RESULT</div><h3>${safe(r.name)}</h3><p>${safe(r.winner)}</p></div>`).join('') || '<div class="card">Brak opublikowanych wyników.</div>';
+}
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+render();
+</script>
+</body>
+</html>
